@@ -1,0 +1,7 @@
+namespace Osysharp.Shipping;
+
+/// One step of a value ladder: baskets worth up to `UpToSubtotal` (minor units) pay `Price` to be delivered.
+public class ValueRate {
+  public long UpToSubtotal = 0;
+  public long Price = 0;
+}

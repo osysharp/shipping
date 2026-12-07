@@ -1,0 +1,113 @@
+# restructure.plan — Osysharp.Shipping
+# Written by `osy restructure --plan`. It changes no source: review it in a diff, then choose
+#   a home: add `pin <Name> -> <Type>` under "pins";
+#   a name: edit the third column of its line in the rename list;
+#   a class or an actor stays a type where it is: add `keep <Name>` under "pins";
+#   a narrower member: add `private <Name>` or `internal <Name>` under "pins" (the tool never narrows by itself).
+# Run `osy restructure --plan` again: it keeps your lines and checks each one.
+# `osy restructure --apply` moves exactly the rows below, and refuses a plan the code no longer gives.
+#
+# folder: the whole package
+# 21 declarations: 0 given a home (0 as instance members, 0 beside their type), 12 tied, 1 with no home, 8 stay.
+# names: 0 renamed, 0 need a name, 0 keep theirs.
+
+## dependents — 28 projects use the package: read for what they name, rewritten by --apply, checked and tested with it
+../../Apps/fashion-store/vall         app
+../../Apps/grounds-and-grapes         app
+../../Apps/rust-and-chrome            app
+../../Apps/thrift-store/second-round  app
+../bookkeeping/tests                  app
+../discounts/tests                    app
+../look-atelier/tests                 app
+../look-boutique/tests                app
+../look-drop/tests                    app
+../look-fitting/tests                 app
+../look-index/tests                   app
+../look-kiosk/tests                   app
+../look-loud/tests                    app
+../look-rail/tests                    app
+../look-studio/tests                  app
+../look-swap/tests                    app
+../postnord                           package
+../postnord/tests                     app
+../reviews/tests                      app
+../sendcloud                          package
+../sendcloud/tests                    app
+../shippo                             package
+../shippo/tests                       app
+../shop                               package
+../shop-agents/tests                  app
+../shop/tests                         app
+../subscriptions/tests                app
+../../starters/shop                   app
+
+## docs — 2 pages read, 6 osy samples: rewritten by --apply through the same map; a part of a sample that does not parse is left as it is
+../../Docs/reference/ui/shop-listing.md
+README.md
+# left untouched, does not parse as Osy#: ../../Docs/reference/ui/shop-listing.md:36
+# left untouched, does not parse as Osy#: ../../Docs/reference/ui/shop-listing.md:46
+
+## homes — name, kind, home, as; why; how many references name it
+
+## files — each goes to a file of its own, named after it, beside the one it leaves (the layout: a file is about one thing)
+FlatRateDelivery        class     -> model/FlatRateDelivery.osy # from model/BuiltIn.osy
+CollectInStore          class     -> model/CollectInStore.osy # from model/BuiltIn.osy
+WeightRate              class     -> model/WeightRate.osy    # from model/BuiltIn.osy
+ValueRate               class     -> model/ValueRate.osy     # from model/BuiltIn.osy
+DeliveryZone            class     -> model/DeliveryZone.osy  # from model/BuiltIn.osy
+ZoneRateDelivery        class     -> model/ZoneRateDelivery.osy # from model/BuiltIn.osy
+DeliveryAddress         class     -> model/DeliveryAddress.osy # from model/Contract.osy
+DeliveryQuoteRequest    class     -> model/DeliveryQuoteRequest.osy # from model/Contract.osy
+DeliveryOption          class     -> model/DeliveryOption.osy # from model/Contract.osy
+PickupPoint             class     -> model/PickupPoint.osy   # from model/Contract.osy
+ShipmentRequest         class     -> model/ShipmentRequest.osy # from model/Contract.osy
+CustomsLine             class     -> model/CustomsLine.osy   # from model/Contract.osy
+PickupRequest           class     -> model/PickupRequest.osy # from model/Contract.osy
+PickupBooking           class     -> model/PickupBooking.osy # from model/Contract.osy
+Shipment                class     -> model/Shipment.osy      # from model/Contract.osy
+ReturnShipmentRequest   class     -> model/ReturnShipmentRequest.osy # from model/Contract.osy
+ReturnShipment          class     -> model/ReturnShipment.osy # from model/Contract.osy
+DeliveryState           enum      -> model/DeliveryState.osy # from model/Contract.osy
+TrackingStatus          class     -> model/TrackingStatus.osy # from model/Contract.osy
+DeliveryEvent           class     -> model/DeliveryEvent.osy # from model/Contract.osy
+IDeliveryProvider       interface -> model/IDeliveryProvider.osy # from model/Contract.osy
+
+## stays
+CollectInStore          class     # a class with behaviour stays its own type
+DeliveryState           enum      # an enum keeps its name and place (it may type a stored field)
+DeliveryZone            class     # kept a type of its own: your `keep` line
+FlatRateDelivery        class     # a class with behaviour stays its own type
+IDeliveryProvider       interface # an interface stays its own type
+ValueRate               class     # kept a type of its own: your `keep` line
+WeightRate              class     # kept a type of its own: your `keep` line
+ZoneRateDelivery        class     # a class with behaviour stays its own type
+
+## ties — nothing is guessed: each stays where it is until you pin it
+DeliveryAddress         class     # tie (its users): CollectInStore 1, FlatRateDelivery 1, ZoneRateDelivery 1
+DeliveryEvent           class     # tie (its users): CollectInStore 1, FlatRateDelivery 1, ZoneRateDelivery 1
+DeliveryOption          class     # tie (its users): CollectInStore 1, FlatRateDelivery 1, ZoneRateDelivery 1
+DeliveryQuoteRequest    class     # tie (its users): CollectInStore 1, FlatRateDelivery 1, ZoneRateDelivery 1
+PickupBooking           class     # tie (its users): CollectInStore 1, FlatRateDelivery 1, ZoneRateDelivery 1
+PickupPoint             class     # tie (its users): CollectInStore 1, FlatRateDelivery 1, ZoneRateDelivery 1
+PickupRequest           class     # tie (its users): CollectInStore 1, FlatRateDelivery 1, ZoneRateDelivery 1
+ReturnShipment          class     # tie (its users): CollectInStore 1, FlatRateDelivery 1, ZoneRateDelivery 1
+ReturnShipmentRequest   class     # tie (its users): CollectInStore 1, FlatRateDelivery 1, ZoneRateDelivery 1
+Shipment                class     # tie (its users): CollectInStore 1, FlatRateDelivery 1, ZoneRateDelivery 1
+ShipmentRequest         class     # tie (its users): CollectInStore 1, FlatRateDelivery 1, ZoneRateDelivery 1
+TrackingStatus          class     # tie (its users): CollectInStore 1, FlatRateDelivery 1, ZoneRateDelivery 1
+
+## no home — nothing ties it to one of the folder's types; it stays
+CustomsLine             class     # 9 references in 7 files
+
+## could be instance — its first parameter is its home, but it is published by name, a saga undo calls it, it has overloads, a caller passes null or it is [JudgedFor] a parameter, so it stays static
+
+## could be private — every reference is inside its home; the tool never narrows, a reviewer may (`private <Name>` under "pins")
+
+## internal components — public, and drawn only by the package's own components: --apply writes `internal component` (a public component is the package's surface; draw it from an app, or name it in the package's docs, to keep it public)
+
+## pins
+keep DeliveryZone
+keep ValueRate
+keep WeightRate
+
+## rename list — old name, the tool's proposal, the name it gets. Edit the third column to choose another.

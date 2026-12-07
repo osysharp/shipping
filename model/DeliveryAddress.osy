@@ -1,0 +1,12 @@
+namespace Osysharp.Shipping;
+
+/// Where a parcel goes. `Country` is ISO 3166 alpha-2 — "SE", "US".
+public class DeliveryAddress {
+  public string Name = "";
+  public string Street = "";
+  public string PostCode = "";
+  public string City = "";
+  public string Country = "";
+  public string? Phone;
+  public string? Email;
+}

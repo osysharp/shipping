@@ -1,0 +1,20 @@
+namespace Osysharp.Shipping;
+
+/// One way the customer can receive the goods, priced.
+public class DeliveryOption {
+  /// The provider's own id for the option — "standard", "express", a pickup point's id.
+  public string Id = "";
+  /// What the customer chooses — "Home delivery", "Collect from the workshop", "PostNord service point, Ica Maxi".
+  public string Label = "";
+  public string Description = "";
+  /// Minor units.
+  public long Price = 0;
+  /// True when the goods go to the customer's address, so the address is needed.
+  public bool NeedsAddress = true;
+  /// Days until it arrives, when the provider can say.
+  public int? DaysMin;
+  public int? DaysMax;
+  /// True when the customer chooses WHERE to collect it — a service point, a parcel locker — from the points the
+  /// provider answers for an address (`IDeliveryProvider.PickupPoints`). The chosen point goes with the booking.
+  public bool ChoosePoint = false;
+}

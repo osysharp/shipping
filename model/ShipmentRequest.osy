@@ -1,0 +1,27 @@
+namespace Osysharp.Shipping;
+
+/// A booking of a shipment once the goods are packed.
+public class ShipmentRequest {
+  /// The app's own reference — an order number.
+  public string Reference = "";
+  public string OptionId = "";
+  public DeliveryAddress To = new DeliveryAddress();
+  /// Where the parcel leaves from, when that is not the provider's own sender — a shop's second location, a warehouse.
+  /// Null: the provider's `Sender`, as it was set up.
+  public DeliveryAddress? SendFrom;
+  public int WeightGrams = 0;
+  public int Items = 0;
+  /// What is in the parcel, for customs — filled when it leaves the EU's customs territory, empty inside it. A carrier
+  /// that declares customs (CN22 / CN23) sends these with the booking.
+  public List<CustomsLine> Customs = [];
+  /// The sender's EORI number — what customs knows the exporter by. Set whenever `Customs` is.
+  public string ExporterId = "";
+  /// What the customer paid for the delivery, in the customs lines' currency — a customs declaration states it.
+  public decimal Postage = 0;
+  /// The age the recipient must prove with ID at handover — 0 for none. A carrier with an ID-check service books it
+  /// with the parcel; the shop's own packing screen says it either way.
+  public int MinimumAge = 0;
+  /// Where the customer chose to collect it, for an option that lets them (`DeliveryOption.ChoosePoint`). Null: the
+  /// parcel goes to `To`, or — for a collect option nobody chose a point for — wherever the carrier picks.
+  public PickupPoint? PickupPoint;
+}

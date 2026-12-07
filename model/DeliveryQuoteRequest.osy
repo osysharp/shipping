@@ -1,0 +1,13 @@
+namespace Osysharp.Shipping;
+
+/// What is being sent, as a carrier prices it.
+public class DeliveryQuoteRequest {
+  /// Null before the customer has said where — a quote then lists what does not depend on it (collection, a flat rate).
+  public DeliveryAddress? To;
+  /// ISO 4217.
+  public string Currency = "";
+  /// Minor units, the goods' value — a threshold for free delivery reads it.
+  public long Subtotal = 0;
+  public int WeightGrams = 0;
+  public int Items = 0;
+}

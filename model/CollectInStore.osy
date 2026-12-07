@@ -1,0 +1,40 @@
+namespace Osysharp.Shipping;
+
+/// The customer collects from the shop. No address, no carrier.
+public class CollectInStore : IDeliveryProvider {
+  public string Key { get; set; } = "collect";
+  public string Name { get; set; } = "Collection";
+  public string Label = "Collect from the shop";
+  /// Where and when — shown with the option and in the confirmation.
+  public string Address = "";
+  public long Price = 0;
+
+  public bool IsReady() { return true; }
+
+  public List<DeliveryOption> Quote(DeliveryQuoteRequest request) {
+    return [new DeliveryOption { Id = Key, Label = Label, Description = Address, Price = Price, NeedsAddress = false }];
+  }
+
+  /// No points to choose from: the goods go to the address, or are collected at the shop.
+  public List<PickupPoint> PickupPoints(string optionId, DeliveryAddress near) { return []; }
+
+  public Shipment Ship(ShipmentRequest request) { return new Shipment(); }
+
+  /// Staff arrange a return by hand — nothing to book.
+  public ReturnShipment? BookReturn(ReturnShipmentRequest request) { return null; }
+
+  /// Staff post it by hand: no label is made.
+  public bool MakesLabels() { return false; }
+
+  public bool BooksPickups() { return false; }
+
+  public PickupBooking? BookPickup(PickupRequest request) { return null; }
+
+  public TrackingStatus Track(string trackingNumber) {
+    return new TrackingStatus { State = DeliveryState.ReadyForPickup, Description = Address };
+  }
+
+  public List<DeliveryEvent> HandleEvent(string body, Dictionary<string, string> headers) {
+    throw new ExternalServiceException("Collection has no carrier to send events.");
+  }
+}

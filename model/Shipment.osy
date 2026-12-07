@@ -1,0 +1,10 @@
+namespace Osysharp.Shipping;
+
+public class Shipment {
+  /// The carrier's tracking number, when there is one. Empty for a collection or a flat rate staff post by hand.
+  public string TrackingNumber = "";
+  /// Where the customer follows it.
+  public string TrackingUrl = "";
+  /// A printable label (PDF), when the carrier made one.
+  public byte[]? Label;
+}

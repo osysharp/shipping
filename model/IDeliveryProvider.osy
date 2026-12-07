@@ -1,0 +1,32 @@
+namespace Osysharp.Shipping;
+
+/// A way to deliver. Implement it for a carrier, list an instance of it in your app, and the app offers it.
+public interface IDeliveryProvider {
+  /// Stable, short, lowercase letters and digits — "flat", "collect", "postnord". Stored with each shipment.
+  string Key { get; }
+  /// What staff call it — "PostNord", "Flat rate" — on the desk's lists and pickups.
+  string Name { get; }
+  /// Whether it can be offered right now — its credentials are set.
+  bool IsReady();
+  /// The options for this basket and address. May be empty: nothing this provider offers fits.
+  List<DeliveryOption> Quote(DeliveryQuoteRequest request);
+  /// The points near `near` where an option lets the customer collect (`DeliveryOption.ChoosePoint`), nearest first.
+  /// Empty for an option that has none — and for a provider that has no points at all.
+  List<PickupPoint> PickupPoints(string optionId, DeliveryAddress near);
+  /// Book the shipment for a chosen option — when the goods go out.
+  Shipment Ship(ShipmentRequest request);
+  /// Book a return of a parcel this provider delivered. Null when it does not take returns — the customer then posts
+  /// the goods back their own way.
+  ReturnShipment? BookReturn(ReturnShipmentRequest request);
+  /// Whether `Ship` books the parcel with a carrier and answers its label — the desk sends such parcels in a batch
+  /// and prints the day's labels together. False for one staff post by hand.
+  bool MakesLabels();
+  /// Whether it can be asked to come for parcels — the desk offers a pickup only with a provider that says yes.
+  bool BooksPickups();
+  /// Ask the carrier to fetch parcels from the shop. Null when it does not come for them — staff drop them off.
+  PickupBooking? BookPickup(PickupRequest request);
+  /// Where a parcel is now.
+  TrackingStatus Track(string trackingNumber);
+  /// Read a carrier's webhook. Verifies it and answers what it means; throws for a request the carrier did not send.
+  List<DeliveryEvent> HandleEvent(string body, Dictionary<string, string> headers);
+}

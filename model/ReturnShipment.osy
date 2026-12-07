@@ -1,0 +1,13 @@
+namespace Osysharp.Shipping;
+
+/// A booked return: what the customer hands in, and how both sides follow it.
+public class ReturnShipment {
+  public string TrackingNumber = "";
+  public string TrackingUrl = "";
+  /// What the customer shows at the counter instead of a printed label — PostNord's return id. Empty when there is none.
+  public string DropOffCode = "";
+  /// That code as a QR image (PNG), for a phone screen.
+  public byte[]? QrCode;
+  /// A label to print and stick on the parcel (PDF), when the carrier made one.
+  public byte[]? Label;
+}

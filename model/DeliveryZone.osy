@@ -1,0 +1,17 @@
+namespace Osysharp.Shipping;
+
+/// Where a set of rates applies — "Sweden", "Nordics", "EU", "World".
+public class DeliveryZone {
+  public string Name = "";
+  /// ISO 3166 alpha-2 codes. Empty: every country no earlier zone took.
+  public List<string> Countries = [];
+  /// Heaviest-last. A parcel heavier than the last step is not delivered to this zone.
+  public List<WeightRate> Rates = [];
+  /// Priced by what the basket is worth instead — cheapest-basket first; a basket worth more than the last step pays
+  /// the last step. Used when `Rates` is empty.
+  public List<ValueRate> ValueRates = [];
+  /// Minor units; free from this subtotal up, in this zone. Zero: never free.
+  public long FreeFrom = 0;
+  public int? DaysMin;
+  public int? DaysMax;
+}

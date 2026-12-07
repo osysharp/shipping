@@ -1,0 +1,9 @@
+namespace Osysharp.Shipping;
+
+/// A carrier's webhook, read into one shape.
+public class DeliveryEvent {
+  public string TrackingNumber = "";
+  public string Reference = "";
+  public DeliveryState State = DeliveryState.Booked;
+  public string Description = "";
+}

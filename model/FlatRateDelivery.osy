@@ -1,0 +1,54 @@
+namespace Osysharp.Shipping;
+
+/// Delivery at a fixed price, free above a threshold, to the countries listed — posted by staff, who enter the
+/// tracking number themselves. Where most small shops start.
+public class FlatRateDelivery : IDeliveryProvider {
+  public string Key { get; set; } = "flat";
+  public string Name { get; set; } = "Flat rate";
+  public string Label = "Home delivery";
+  public string Description = "";
+  /// Minor units.
+  public long Price = 0;
+  /// Minor units; free from this subtotal up. Zero: never free.
+  public long FreeFrom = 0;
+  /// ISO 3166 alpha-2 codes it delivers to. Empty: anywhere.
+  public List<string> Countries = [];
+  public int? DaysMin;
+  public int? DaysMax;
+  /// Where the customer follows a parcel, with `{tracking}` for its number — the carrier staff post with.
+  public string TrackingUrl = "";
+
+  public bool IsReady() { return true; }
+
+  public List<DeliveryOption> Quote(DeliveryQuoteRequest request) {
+    if (request.To != null && Countries.Count > 0 && !Countries.Contains(request.To.Country.ToUpper())) { return []; }
+    var free = FreeFrom > 0 && request.Subtotal >= FreeFrom;
+    return [new DeliveryOption {
+      Id = Key, Label = Label, Description = Description, Price = free ? 0 : Price,
+      NeedsAddress = true, DaysMin = DaysMin, DaysMax = DaysMax,
+    }];
+  }
+
+  /// No points to choose from: the goods go to the address, or are collected at the shop.
+  public List<PickupPoint> PickupPoints(string optionId, DeliveryAddress near) { return []; }
+
+  public Shipment Ship(ShipmentRequest request) { return new Shipment(); }
+
+  /// Staff arrange a return by hand — nothing to book.
+  public ReturnShipment? BookReturn(ReturnShipmentRequest request) { return null; }
+
+  /// Staff post it by hand: no label is made.
+  public bool MakesLabels() { return false; }
+
+  public bool BooksPickups() { return false; }
+
+  public PickupBooking? BookPickup(PickupRequest request) { return null; }
+
+  public TrackingStatus Track(string trackingNumber) {
+    return new TrackingStatus { State = DeliveryState.InTransit, Description = TrackingUrl == "" ? "" : TrackingUrl.Replace("{tracking}", trackingNumber) };
+  }
+
+  public List<DeliveryEvent> HandleEvent(string body, Dictionary<string, string> headers) {
+    throw new ExternalServiceException("Flat-rate delivery has no carrier to send events.");
+  }
+}

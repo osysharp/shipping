@@ -1,0 +1,17 @@
+namespace Osysharp.Shipping;
+
+/// One kind of goods in a parcel, as a customs declaration lists it.
+public class CustomsLine {
+  /// Plain words — "Leather shoes", not a product code.
+  public string Description = "";
+  public int Quantity = 1;
+  public int WeightGrams = 0;
+  /// What these cost the customer, in `Currency`.
+  public decimal Value = 0;
+  /// ISO 4217.
+  public string Currency = "";
+  /// The Harmonized System tariff number — at least six digits ("640399").
+  public string HsCode = "";
+  /// Where the goods were made — ISO 3166 alpha-2.
+  public string OriginCountry = "";
+}

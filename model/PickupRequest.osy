@@ -1,0 +1,16 @@
+namespace Osysharp.Shipping;
+
+/// Asking a carrier to come and fetch the day's parcels.
+public class PickupRequest {
+  /// The app's own reference for the pickup.
+  public string Reference = "";
+  public DateOnly Date;
+  /// Where to fetch them, and whom to ask for.
+  public DeliveryAddress From = new DeliveryAddress();
+  /// Where to fetch them when that is not the provider's own sender — a shop's second location. Null: its `Sender`.
+  public DeliveryAddress? SendFrom;
+  public int Parcels = 1;
+  public int WeightGrams = 0;
+  /// The tracking numbers of parcels already booked, for a carrier that ties the pickup to them.
+  public List<string> TrackingNumbers = [];
+}

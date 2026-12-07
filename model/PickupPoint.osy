@@ -1,0 +1,18 @@
+namespace Osysharp.Shipping;
+
+/// A place a customer collects a parcel from — a service point in a shop, a parcel locker — as a carrier lists it.
+public class PickupPoint {
+  /// The carrier's own id for it — what the booking names.
+  public string Id = "";
+  /// What the customer reads — "ICA Supermarket Hornstull".
+  public string Name = "";
+  public string Street = "";
+  public string PostCode = "";
+  public string City = "";
+  /// ISO 3166 alpha-2.
+  public string Country = "";
+  /// How far it is from the address asked about, when the carrier says.
+  public int? DistanceMetres;
+  /// When it is open, as the customer reads it — "Mon–Fri 08:00–21:00, Sat–Sun 09:00–18:00". Empty when not known.
+  public string OpeningHours = "";
+}

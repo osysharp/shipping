@@ -1,0 +1,67 @@
+namespace Osysharp.Shipping;
+
+/// Delivery priced by where it goes and what it weighs — zones of countries, a weight ladder in each. The first zone
+/// that lists the country wins; a zone with no countries is the rest of the world. Posted by staff, who enter the
+/// tracking number themselves, like `FlatRateDelivery`.
+public class ZoneRateDelivery : IDeliveryProvider {
+  public string Key { get; set; } = "zones";
+  public string Name { get; set; } = "Zone rates";
+  public string Label = "Delivery";
+  public List<DeliveryZone> Zones = [];
+  /// Where the customer follows a parcel, with `{tracking}` for its number.
+  public string TrackingUrl = "";
+
+  public bool IsReady() { return Zones.Count > 0; }
+
+  /// The zone a country falls in, or null when none takes it.
+  public DeliveryZone? ZoneFor(string country) {
+    var code = country.ToUpper();
+    foreach (var z in Zones) { if (z.Countries.Contains(code)) { return z; } }
+    return Zones.FirstOrDefault(z => z.Countries.Count == 0);
+  }
+
+  public List<DeliveryOption> Quote(DeliveryQuoteRequest request) {
+    // Before an address the price is not known yet: no option rather than a guess.
+    if (request.To == null) { return []; }
+    var zone = ZoneFor(request.To.Country);
+    if (zone == null) { return []; }
+    long price = 0;
+    if (zone.Rates.Count > 0) {
+      var step = zone.Rates.FirstOrDefault(r => request.WeightGrams <= r.UpToGrams);
+      if (step == null) { return []; }
+      price = step.Price;
+    } else {
+      if (zone.ValueRates.Count == 0) { return []; }
+      var byValue = zone.ValueRates.FirstOrDefault(r => request.Subtotal <= r.UpToSubtotal) ?? zone.ValueRates.Last();
+      price = byValue.Price;
+    }
+    var free = zone.FreeFrom > 0 && request.Subtotal >= zone.FreeFrom;
+    return [new DeliveryOption {
+      Id = Key, Label = Label, Description = zone.Name, Price = free ? 0 : price,
+      NeedsAddress = true, DaysMin = zone.DaysMin, DaysMax = zone.DaysMax,
+    }];
+  }
+
+  /// No points to choose from: the goods go to the address, or are collected at the shop.
+  public List<PickupPoint> PickupPoints(string optionId, DeliveryAddress near) { return []; }
+
+  public Shipment Ship(ShipmentRequest request) { return new Shipment(); }
+
+  /// Staff arrange a return by hand — nothing to book.
+  public ReturnShipment? BookReturn(ReturnShipmentRequest request) { return null; }
+
+  /// Staff post it by hand: no label is made.
+  public bool MakesLabels() { return false; }
+
+  public bool BooksPickups() { return false; }
+
+  public PickupBooking? BookPickup(PickupRequest request) { return null; }
+
+  public TrackingStatus Track(string trackingNumber) {
+    return new TrackingStatus { State = DeliveryState.InTransit, Description = TrackingUrl == "" ? "" : TrackingUrl.Replace("{tracking}", trackingNumber) };
+  }
+
+  public List<DeliveryEvent> HandleEvent(string body, Dictionary<string, string> headers) {
+    throw new ExternalServiceException("Zone-rate delivery has no carrier to send events.");
+  }
+}

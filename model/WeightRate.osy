@@ -1,0 +1,7 @@
+namespace Osysharp.Shipping;
+
+/// One step of a weight ladder: parcels up to `UpToGrams` cost `Price` (minor units).
+public class WeightRate {
+  public int UpToGrams = 0;
+  public long Price = 0;
+}

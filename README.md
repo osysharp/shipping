@@ -52,8 +52,9 @@ Published carriers: `Osysharp.Carriers.PostNord`, `Osysharp.Carriers.Sendcloud`,
 
 ## Source and package
 
-- Source: `model/Contract.osy` (the contract and its records) and `model/BuiltIn.osy` (`FlatRateDelivery`,
-  `CollectInStore`).
+- Source: `model/`, one type to a file: the contract (`IDeliveryProvider`) and its records (`DeliveryAddress`,
+  `ShipmentRequest`, `Shipment`, …), and the built-in providers (`FlatRateDelivery`, `CollectInStore`, `ZoneRateDelivery`
+  with its `WeightRate`, `ValueRate` and `DeliveryZone`).
 - Tests: `tests/`.
 - Package: `use Osysharp.Shipping@0;` — `osy lock` fetches the release archive from this repository's releases.
 

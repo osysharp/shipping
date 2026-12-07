@@ -1,0 +1,10 @@
+namespace Osysharp.Shipping;
+
+public enum DeliveryState {
+  [Label("Booked")] Booked,
+  [Label("On its way")] InTransit,
+  [Label("Ready to collect")] ReadyForPickup,
+  [Label("Delivered")] Delivered,
+  [Label("Problem")] Exception,
+  [Label("Returned")] Returned,
+}

@@ -1,0 +1,6 @@
+namespace Osysharp.Shipping;
+
+public class TrackingStatus {
+  public DeliveryState State = DeliveryState.Booked;
+  public string Description = "";
+}

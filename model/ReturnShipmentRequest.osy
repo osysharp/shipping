@@ -1,0 +1,15 @@
+namespace Osysharp.Shipping;
+
+/// A customer sending goods back, through the carrier that brought them.
+public class ReturnShipmentRequest {
+  /// The app's own reference for the return — printed on it and tracked.
+  public string Reference = "";
+  /// The outbound parcel's tracking number — a carrier that books returns from the original shipment needs only this.
+  public string OriginalTrackingNumber = "";
+  /// The option the goods went out with (`DeliveryOption.Id`).
+  public string OriginalOptionId = "";
+  /// The customer, who sends it.
+  public DeliveryAddress From = new DeliveryAddress();
+  public int WeightGrams = 0;
+  public int Items = 0;
+}

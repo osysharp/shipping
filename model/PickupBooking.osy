@@ -1,0 +1,9 @@
+namespace Osysharp.Shipping;
+
+/// A pickup the carrier has booked.
+public class PickupBooking {
+  /// The carrier's reference for it.
+  public string Reference = "";
+  /// Where to see or change it, when the carrier has one.
+  public string Url = "";
+}
